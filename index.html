@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Liga del Frontend — Tarjeta de Poder</title>
+  <meta name="description" content="Tarjeta de Héroe/Heroína del Frontend con CSS avanzado, pseudo-elementos, positioning y microinteracciones." />
+  <meta name="theme-color" content="#070913" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#heroCard">Saltar a la tarjeta</a>
+
+  <main class="stage">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__sigil" aria-hidden="true">⚡</span>
+        <div class="brand__text">
+          <h1>La Liga del Frontend</h1>
+          <p>Tarjeta oficial de poder</p>
+        </div>
+      </div>
+
+      <div class="controls" role="group" aria-label="Controles">
+        <button class="chip" id="toggleTheme" type="button" aria-pressed="false">
+          <span aria-hidden="true">🌗</span> Modo
+        </button>
+        <button class="chip" id="randomize" type="button">
+          <span aria-hidden="true">🎲</span> Re-rol
+        </button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card" id="heroCard" aria-label="Tarjeta de héroe del frontend">
+        <div class="badge badge--status" aria-label="Estado">
+          <span class="badge__dot" aria-hidden="true"></span>
+          <span class="badge__text" id="status">Legendario</span>
+        </div>
+
+        <div class="badge badge--class" aria-label="Clase">
+          <span aria-hidden="true">🛡️</span> Clase: <strong id="className">Arquitecto CSS</strong>
+        </div>
+
+        <div class="badge badge--affinity" aria-label="Afinidad">
+          <span aria-hidden="true">🔮</span> Afinidad: <strong id="affinity">Neón</strong>
+        </div>
+
+        <div class="spark" aria-hidden="true"></div>
+        <div class="rune" aria-hidden="true"></div>
+
+        <div class="card__inner">
+          <div class="avatarWrap" aria-hidden="false">
+            <div class="avatar" role="img" aria-label="Avatar heroico">
+              <svg viewBox="0 0 128 128" width="96" height="96" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="var(--a1)"/>
+                    <stop offset="1" stop-color="var(--a2)"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="64" cy="64" r="56" fill="url(#g)" opacity=".96"/>
+                <path d="M64 18l10 20 22 3-16 15 4 22-20-11-20 11 4-22-16-15 22-3z"
+                      fill="rgba(255,255,255,.86)"/>
+                <path d="M34 88c10-12 50-12 60 0" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="scanline" aria-hidden="true"></div>
+          </div>
+
+          <div class="meta">
+            <div class="head">
+              <p class="kicker">ID // <span id="heroId">FRONT-7A</span></p>
+              <div class="power" aria-label="Nivel de poder">
+                <span class="power__label">Poder</span>
+                <span class="power__value" id="powerValue">S+</span>
+              </div>
+            </div>
+
+            <h2 class="name" id="heroName">Robert “Neón Layout”</h2>
+
+            <p class="role" id="heroRole">Hechicero del Layout & Domador de Selectores</p>
+
+            <div class="stats" aria-label="Estadísticas">
+              <div class="stat">
+                <span class="stat__label">Energía</span>
+                <span class="stat__value" id="energy">98%</span>
+                <span class="bar" aria-hidden="true"><span class="bar__fill" id="barEnergy"></span></span>
+              </div>
+              <div class="stat">
+                <span class="stat__label">Precisión</span>
+                <span class="stat__value" id="precision">A+</span>
+                <span class="bar" aria-hidden="true"><span class="bar__fill" id="barPrecision"></span></span>
+              </div>
+              <div class="stat">
+                <span class="stat__label">Rango</span>
+                <span class="stat__value" id="rank">S</span>
+                <span class="bar" aria-hidden="true"><span class="bar__fill" id="barRank"></span></span>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn" id="actionBtn" type="button">
+                <span class="btn__icon" aria-hidden="true">✨</span>
+                Leer misión
+              </button>
+              <button class="btn btn--ghost" id="allyBtn" type="button">
+                <span class="btn__icon" aria-hidden="true">🤝</span>
+                Aliarse
+              </button>
+            </div>
+
+            <div class="mission" id="mission" aria-live="polite">
+              <div class="mission__title" id="missionTitle">Misión activa</div>
+              <div class="mission__body" id="missionBody">Pulir microinteracciones y dominar la especificidad sin caer en !important.</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="card__footer">
+          <span class="sig">Liga del Frontend</span>
+          <span class="hash" id="hash">#C0DE-NE0N</span>
+        </footer>
+      </article>
+
+      <aside class="panel" aria-label="Panel de la Liga">
+        <h3>Panel de la Liga</h3>
+        <p class="panel__p">Modo oscuro y claro optimizados para contraste. Tilt real, aura animada y botón con energía.</p>
+
+        <div class="panel__box" role="list">
+          <div class="panel__row" role="listitem">
+            <span>Estado</span><strong id="panelStatus">Legendario</strong>
+          </div>
+          <div class="panel__row" role="listitem">
+            <span>Clase</span><strong id="panelClass">Arquitecto CSS</strong>
+          </div>
+          <div class="panel__row" role="listitem">
+            <span>Afinidad</span><strong id="panelAffinity">Neón</strong>
+          </div>
+        </div>
+
+        <div class="panel__tips">
+          <div class="tip">
+            <span class="tip__icon" aria-hidden="true">🚀</span>
+            <div>
+              <strong>Entrega</strong>
+              <p>Sube los 3 archivos y publica en GitHub Pages.</p>
+            </div>
+          </div>
+          <div class="tip">
+            <span class="tip__icon" aria-hidden="true">🧩</span>
+            <div>
+              <strong>Extra</strong>
+              <p>Todo es componente: limpio, moderno y “producto real”.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
